@@ -1,0 +1,81 @@
+{
+  "pairs": [
+    {
+      "id": "E19",
+      "record": "N07",
+      "expected": [
+        649
+      ],
+      "manual": [
+        649
+      ],
+      "replay": [
+        90
+      ],
+      "manual_ms": 141441,
+      "replay_ms": 14672,
+      "delta_ms": 126769,
+      "manual_correct": true,
+      "replay_correct": false,
+      "historical_seconds": 3.733,
+      "operations": 5
+    },
+    {
+      "id": "E25",
+      "record": "N13",
+      "expected": [
+        0
+      ],
+      "manual": [
+        126
+      ],
+      "replay": [
+        8
+      ],
+      "manual_ms": 34764,
+      "replay_ms": 20219,
+      "delta_ms": 14545,
+      "manual_correct": false,
+      "replay_correct": false,
+      "historical_seconds": 4.345,
+      "operations": 5
+    },
+    {
+      "id": "E28",
+      "record": "N16",
+      "expected": [
+        5,
+        2786
+      ],
+      "manual": [
+        8,
+        3598
+      ],
+      "replay": [
+        15,
+        5405
+      ],
+      "manual_ms": 37024,
+      "replay_ms": 24105,
+      "delta_ms": 12919,
+      "manual_correct": false,
+      "replay_correct": false,
+      "historical_seconds": 7.67,
+      "operations": 5
+    }
+  ],
+  "manual_seconds": 213.229,
+  "replay_seconds": 58.996,
+  "manual_correct": 1,
+  "replay_correct": 0,
+  "median_paired_delta_seconds": 14.545,
+  "historical_seconds": 15.748,
+  "operations": 15,
+  "scenario_only": {
+    "hourly_CNY": 30,
+    "manual": 1.7769,
+    "replay": 0.4916,
+    "serial_seconds": 74.744,
+    "api_break_even_CNY": 1.154
+  }
+}

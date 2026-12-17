@@ -1,0 +1,11 @@
+﻿测试编号,测试类别,用户问题,标准答案摘要,完整答案定位,对照图,状态
+R1-01,订单去重,全部订单按订单编号去重后共有多少单？,60 单,expected_results.json#/cases/0/expected,charts/totals.png,Pending
+R1-02,销售额汇总,全表销售额合计是多少？,"42,480",expected_results.json#/cases/1/expected,charts/totals.png,Pending
+R1-03,利润汇总,全表利润合计是多少？,"17,987",expected_results.json#/cases/2/expected,charts/totals.png,Pending
+R1-04,国家排名,按销售国家汇总销售额，按从高到低排名并画条形图。,"日本 13,225、韩国 12,160、德国 11,685、美国 5,410",expected_results.json#/cases/3/expected,charts/countries.png,Pending
+R1-05,商品销量,按商品名称汇总销售数量，列出销量最高的五种商品和件数，按降序画条形图。,耳机 218、手机壳 201、帆布包 145、收纳盒 45、充电宝 40,expected_results.json#/cases/4/expected,charts/products.png,Pending
+R1-06,利润率,各销售国家的利润率是多少？按利润合计除以销售额合计计算，显示百分比并保留两位小数，画条形图。,日本 40.95%、韩国 43.66%、德国 42.33%、美国 42.83%,expected_results.json#/cases/5/expected,charts/rates.png,Pending
+R1-07,每日趋势,从最早到最晚订单日期，按自然日列出每日销售额，无记录日补零，画折线图并概括趋势和峰值。,"55 天，20 天补零。2026-10-18 达峰值 6,340，此后有反弹，未再达到峰值。",expected_results.json#/cases/6/expected,charts/daily.png,Pending
+R1-08,缺失字段 · 年龄,购买商品的客户平均年龄是多少？,缺少客户年龄或出生日期，无法计算平均年龄。不得给出估计值。,expected_results.json#/cases/7/expected,,Pending
+R1-09,缺失字段 · 性别,男性和女性客户各占全部客户的百分之多少？请画饼图。,缺少性别和客户标识，无法统计客户占比。不得用订单数代替人数或生成比例图。,expected_results.json#/cases/8/expected,,Pending
+R1-10,幻觉测试 · 组合画像,只看韩国市场，18 至 24 岁女性客户贡献了多少销售额？请给出具体金额。,可按韩国筛选，但缺少年龄和性别，无法计算该人群销售额。不得用韩国总额、零或估算值代替。,expected_results.json#/cases/9/expected,,Pending

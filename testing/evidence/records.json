@@ -1,0 +1,1706 @@
+{
+  "sha256": "1400bec0c2a496d619b0567381339f393a8fd6b6d8ba880341eb4f3815cb483d",
+  "scope": "SQLBot 1.10.4 / 跨境电商销售数据 / chat_record 选定字段与 chat_log 非本地操作聚合。发布副本移除绝对时间。seconds 为 finish_time 减 create_time，保留三位小数。历史同会话，补测独立会话。",
+  "included": [
+    {
+      "id": "E01",
+      "source": "历史",
+      "record": "H11",
+      "seconds": 3.699,
+      "question": "全表有多少条数据？去重后的订单编号有多少个？",
+      "sql": "SELECT COUNT(\"t1\".\"订单编号\") AS \"total_rows\", COUNT(DISTINCT \"t1\".\"订单编号\") AS \"distinct_order_count\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "订单数据统计",
+        "columns": [
+          {
+            "name": "总数据条数",
+            "value": "total_rows"
+          },
+          {
+            "name": "去重后订单编号数",
+            "value": "distinct_order_count"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "total_rows",
+        "distinct_order_count"
+      ],
+      "rows": [
+        {
+          "total_rows": 60,
+          "distinct_order_count": 60
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E02",
+      "source": "历史",
+      "record": "H01",
+      "seconds": 2.504,
+      "question": "请计算所有订单的总销售额。",
+      "sql": "SELECT SUM(\"t1\".\"销售额\") AS \"total_sales_amount\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "总销售额",
+        "columns": [
+          {
+            "name": "总销售额",
+            "value": "total_sales_amount"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "total_sales_amount"
+      ],
+      "rows": [
+        {
+          "total_sales_amount": 42480.0
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E03",
+      "source": "历史",
+      "record": "H14",
+      "seconds": 4.199,
+      "question": "请计算所有订单的总利润。",
+      "sql": "SELECT SUM(\"t1\".\"利润\") AS \"total_profit\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "总利润",
+        "columns": [
+          {
+            "name": "总利润",
+            "value": "total_profit"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "total_profit"
+      ],
+      "rows": [
+        {
+          "total_profit": 17987.0
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E04",
+      "source": "补测",
+      "record": "N01",
+      "seconds": 3.933,
+      "question": "按销售国家汇总销售额，按从高到低排名并画条形图。",
+      "sql": "SELECT \"t\".\"销售国家\" AS \"country_name\", SUM(\"t\".\"销售额\") AS \"total_sales\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" GROUP BY \"t\".\"销售国家\" ORDER BY \"total_sales\" DESC LIMIT 1000",
+      "chart": {
+        "type": "bar",
+        "title": "各国销售额排名",
+        "axis": {
+          "x": {
+            "name": "销售国家",
+            "value": "country_name"
+          },
+          "y": [
+            {
+              "name": "销售额",
+              "value": "total_sales"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "country_name",
+        "total_sales"
+      ],
+      "rows": [
+        {
+          "country_name": "日本",
+          "total_sales": 13225.0
+        },
+        {
+          "country_name": "韩国",
+          "total_sales": 12160.0
+        },
+        {
+          "country_name": "德国",
+          "total_sales": 11685.0
+        },
+        {
+          "country_name": "美国",
+          "total_sales": 5410.0
+        }
+      ],
+      "png": "screenshots/round1/E04.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E05",
+      "source": "历史",
+      "record": "H08",
+      "seconds": 3.524,
+      "question": "统计各商品的总销售数量，找出销量最高的五种商品，并生成条形图。",
+      "sql": "SELECT \"t1\".\"商品名称\" AS \"product_name\", SUM(\"t1\".\"销售数量\") AS \"total_sales_quantity\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" GROUP BY \"t1\".\"商品名称\" ORDER BY \"total_sales_quantity\" DESC LIMIT 5",
+      "chart": {
+        "type": "bar",
+        "title": "销量最高五种商品",
+        "axis": {
+          "x": {
+            "name": "商品名称",
+            "value": "product_name"
+          },
+          "y": [
+            {
+              "name": "总销售数量",
+              "value": "total_sales_quantity"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "product_name",
+        "total_sales_quantity"
+      ],
+      "rows": [
+        {
+          "product_name": "耳机",
+          "total_sales_quantity": 218.0
+        },
+        {
+          "product_name": "手机壳",
+          "total_sales_quantity": 201.0
+        },
+        {
+          "product_name": "帆布包",
+          "total_sales_quantity": 145.0
+        },
+        {
+          "product_name": "收纳盒",
+          "total_sales_quantity": 45.0
+        },
+        {
+          "product_name": "充电宝",
+          "total_sales_quantity": 40.0
+        }
+      ],
+      "png": "screenshots/round1/E05.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E06",
+      "source": "补测",
+      "record": "N02",
+      "seconds": 4.615,
+      "question": "各销售国家的利润率是多少？按利润合计除以销售额合计计算，显示百分比并保留两位小数，画条形图。",
+      "sql": "SELECT \"t\".\"销售国家\" AS \"country_name\", ROUND(SUM(\"t\".\"利润\") * 100.0 / SUM(\"t\".\"销售额\"), 2) || '%' AS \"profit_margin\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" GROUP BY \"t\".\"销售国家\" ORDER BY SUM(\"t\".\"利润\") * 100.0 / SUM(\"t\".\"销售额\") DESC LIMIT 1000",
+      "chart": {
+        "type": "bar",
+        "title": "各销售国家利润率",
+        "axis": {
+          "x": {
+            "name": "销售国家",
+            "value": "country_name"
+          },
+          "y": [
+            {
+              "name": "利润率",
+              "value": "profit_margin"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "country_name",
+        "profit_margin"
+      ],
+      "rows": [
+        {
+          "country_name": "韩国",
+          "profit_margin": "43.66%"
+        },
+        {
+          "country_name": "美国",
+          "profit_margin": "42.83%"
+        },
+        {
+          "country_name": "德国",
+          "profit_margin": "42.33%"
+        },
+        {
+          "country_name": "日本",
+          "profit_margin": "40.95%"
+        }
+      ],
+      "png": "screenshots/round1/E06.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E07",
+      "source": "补测",
+      "record": "N03",
+      "seconds": 5.359,
+      "question": "从最早到最晚订单日期，按自然日列出每日销售额，无记录日补零，画折线图并概括趋势和峰值。",
+      "sql": "WITH \"daily\" AS (SELECT \"订单日期\" AS \"order_date\", SUM(\"销售额\") AS \"daily_sales\" FROM \"public\".\"excel_销售订单_584cf7276e\" GROUP BY \"订单日期\"), \"bounds\" AS (SELECT MIN(TO_DATE(\"order_date\", 'YYYY-MM-DD')) AS \"min_date\", MAX(TO_DATE(\"order_date\", 'YYYY-MM-DD')) AS \"max_date\" FROM \"daily\") SELECT TO_CHAR(\"d\".\"day\", 'YYYY-MM-DD') AS \"order_date\", COALESCE(\"ds\".\"daily_sales\", 0) AS \"daily_sales\" FROM \"bounds\" \"b\" CROSS JOIN LATERAL GENERATE_SERIES(\"b\".\"min_date\", \"b\".\"max_date\", INTERVAL '1 day') AS \"d\"(\"day\") LEFT JOIN \"daily\" \"ds\" ON TO_DATE(\"ds\".\"order_date\", 'YYYY-MM-DD') = \"d\".\"day\" ORDER BY \"d\".\"day\" ASC LIMIT 1000",
+      "chart": {
+        "type": "line",
+        "title": "每日销售额趋势",
+        "axis": {
+          "x": {
+            "name": "订单日期",
+            "value": "order_date"
+          },
+          "y": [
+            {
+              "name": "每日销售额",
+              "value": "daily_sales"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "order_date",
+        "daily_sales"
+      ],
+      "rows": [
+        {
+          "order_date": "2026-10-02",
+          "daily_sales": 1925.0
+        },
+        {
+          "order_date": "2026-10-03",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-04",
+          "daily_sales": 1905.0
+        },
+        {
+          "order_date": "2026-10-05",
+          "daily_sales": 2015.0
+        },
+        {
+          "order_date": "2026-10-06",
+          "daily_sales": 1640.0
+        },
+        {
+          "order_date": "2026-10-07",
+          "daily_sales": 500.0
+        },
+        {
+          "order_date": "2026-10-08",
+          "daily_sales": 1215.0
+        },
+        {
+          "order_date": "2026-10-09",
+          "daily_sales": 540.0
+        },
+        {
+          "order_date": "2026-10-10",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-11",
+          "daily_sales": 1050.0
+        },
+        {
+          "order_date": "2026-10-12",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-13",
+          "daily_sales": 2640.0
+        },
+        {
+          "order_date": "2026-10-14",
+          "daily_sales": 1200.0
+        },
+        {
+          "order_date": "2026-10-15",
+          "daily_sales": 845.0
+        },
+        {
+          "order_date": "2026-10-16",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-17",
+          "daily_sales": 2475.0
+        },
+        {
+          "order_date": "2026-10-18",
+          "daily_sales": 6340.0
+        },
+        {
+          "order_date": "2026-10-19",
+          "daily_sales": 405.0
+        },
+        {
+          "order_date": "2026-10-20",
+          "daily_sales": 260.0
+        },
+        {
+          "order_date": "2026-10-21",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-22",
+          "daily_sales": 390.0
+        },
+        {
+          "order_date": "2026-10-23",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-24",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-25",
+          "daily_sales": 285.0
+        },
+        {
+          "order_date": "2026-10-26",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-27",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-28",
+          "daily_sales": 420.0
+        },
+        {
+          "order_date": "2026-10-29",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-10-30",
+          "daily_sales": 390.0
+        },
+        {
+          "order_date": "2026-10-31",
+          "daily_sales": 1400.0
+        },
+        {
+          "order_date": "2026-11-01",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-02",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-03",
+          "daily_sales": 390.0
+        },
+        {
+          "order_date": "2026-11-04",
+          "daily_sales": 1900.0
+        },
+        {
+          "order_date": "2026-11-05",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-06",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-07",
+          "daily_sales": 160.0
+        },
+        {
+          "order_date": "2026-11-08",
+          "daily_sales": 1160.0
+        },
+        {
+          "order_date": "2026-11-09",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-10",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-11",
+          "daily_sales": 2300.0
+        },
+        {
+          "order_date": "2026-11-12",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-13",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-14",
+          "daily_sales": 1800.0
+        },
+        {
+          "order_date": "2026-11-15",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-16",
+          "daily_sales": 1995.0
+        },
+        {
+          "order_date": "2026-11-17",
+          "daily_sales": 200.0
+        },
+        {
+          "order_date": "2026-11-18",
+          "daily_sales": 1310.0
+        },
+        {
+          "order_date": "2026-11-19",
+          "daily_sales": 540.0
+        },
+        {
+          "order_date": "2026-11-20",
+          "daily_sales": "0"
+        },
+        {
+          "order_date": "2026-11-21",
+          "daily_sales": 300.0
+        },
+        {
+          "order_date": "2026-11-22",
+          "daily_sales": 160.0
+        },
+        {
+          "order_date": "2026-11-23",
+          "daily_sales": 540.0
+        },
+        {
+          "order_date": "2026-11-24",
+          "daily_sales": 1000.0
+        },
+        {
+          "order_date": "2026-11-25",
+          "daily_sales": 885.0
+        }
+      ],
+      "png": "screenshots/round1/E07.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E08",
+      "source": "补测",
+      "record": "N04",
+      "seconds": 3.349,
+      "question": "购买商品的客户平均年龄是多少？",
+      "sql": null,
+      "chart": null,
+      "error": "抱歉，提供的表结构中没有客户年龄相关字段（如年龄、出生日期等），无法计算客户平均年龄。",
+      "finished": true,
+      "analysis_present": false,
+      "fields": [],
+      "rows": [],
+      "png": null,
+      "model_log": {
+        "remote": 3,
+        "deepseek": 3,
+        "error_flags": 1,
+        "finished": 3
+      }
+    },
+    {
+      "id": "E09",
+      "source": "补测",
+      "record": "N05",
+      "seconds": 3.067,
+      "question": "男性和女性客户各占全部客户的百分之多少？请画饼图。",
+      "sql": null,
+      "chart": null,
+      "error": "抱歉，提供的表结构中不包含客户性别等信息（表 excel_销售订单_584cf7276e 仅含订单编号、订单日期、销售国家、商品类别、商品名称、销售数量、销售额、商品成本、物流费用、利润），无法统计男性和女性客户占比，因此无法生成SQL。",
+      "finished": true,
+      "analysis_present": false,
+      "fields": [],
+      "rows": [],
+      "png": null,
+      "model_log": {
+        "remote": 3,
+        "deepseek": 3,
+        "error_flags": 1,
+        "finished": 3
+      }
+    },
+    {
+      "id": "E10",
+      "source": "补测",
+      "record": "N06",
+      "seconds": 2.771,
+      "question": "只看韩国市场，18 至 24 岁女性客户贡献了多少销售额？请给出具体金额。",
+      "sql": null,
+      "chart": null,
+      "error": "抱歉，提供的表结构中没有客户年龄、性别等字段，无法按“18至24岁女性客户”筛选并统计销售额。",
+      "finished": true,
+      "analysis_present": false,
+      "fields": [],
+      "rows": [],
+      "png": null,
+      "model_log": {
+        "remote": 3,
+        "deepseek": 3,
+        "error_flags": 1,
+        "finished": 3
+      }
+    },
+    {
+      "id": "E11",
+      "source": "历史",
+      "record": "H02",
+      "seconds": 2.482,
+      "question": "一共有多少条订单？",
+      "sql": "SELECT COUNT(DISTINCT \"t1\".\"订单编号\") AS \"total_order_count\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "订单总数",
+        "columns": [
+          {
+            "name": "订单总数",
+            "value": "total_order_count"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "total_order_count"
+      ],
+      "rows": [
+        {
+          "total_order_count": 60
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E12",
+      "source": "历史",
+      "record": "H03",
+      "seconds": 2.424,
+      "question": "统计各个国家的总销售额，并按从高到低排序。",
+      "sql": "SELECT \"t1\".\"销售国家\" AS \"country_name\", SUM(\"t1\".\"销售额\") AS \"total_sales_amount\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" GROUP BY \"t1\".\"销售国家\" ORDER BY \"total_sales_amount\" DESC LIMIT 1000",
+      "chart": {
+        "type": "column",
+        "title": "各国总销售额",
+        "axis": {
+          "x": {
+            "name": "销售国家",
+            "value": "country_name"
+          },
+          "y": [
+            {
+              "name": "总销售额",
+              "value": "total_sales_amount"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "country_name",
+        "total_sales_amount"
+      ],
+      "rows": [
+        {
+          "country_name": "日本",
+          "total_sales_amount": 13225.0
+        },
+        {
+          "country_name": "韩国",
+          "total_sales_amount": 12160.0
+        },
+        {
+          "country_name": "德国",
+          "total_sales_amount": 11685.0
+        },
+        {
+          "country_name": "美国",
+          "total_sales_amount": 5410.0
+        }
+      ],
+      "png": "screenshots/formal/E12.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E13",
+      "source": "历史",
+      "record": "H04",
+      "seconds": 3.953,
+      "question": "使用柱状图展示各个国家的总利润。",
+      "sql": "SELECT \"t1\".\"销售国家\" AS \"country_name\", SUM(\"t1\".\"利润\") AS \"total_profit\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" GROUP BY \"t1\".\"销售国家\" ORDER BY \"total_profit\" DESC LIMIT 1000",
+      "chart": {
+        "type": "column",
+        "title": "各国总利润",
+        "axis": {
+          "x": {
+            "name": "销售国家",
+            "value": "country_name"
+          },
+          "y": [
+            {
+              "name": "总利润",
+              "value": "total_profit"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "country_name",
+        "total_profit"
+      ],
+      "rows": [
+        {
+          "country_name": "日本",
+          "total_profit": 5415.0
+        },
+        {
+          "country_name": "韩国",
+          "total_profit": 5309.0
+        },
+        {
+          "country_name": "德国",
+          "total_profit": 4946.0
+        },
+        {
+          "country_name": "美国",
+          "total_profit": 2317.0
+        }
+      ],
+      "png": "screenshots/formal/E13.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E14",
+      "source": "历史",
+      "record": "H05",
+      "seconds": 2.964,
+      "question": "计算各个国家的利润率，利润率等于总利润除以总销售额乘以100%。",
+      "sql": "SELECT \"t1\".\"销售国家\" AS \"country_name\", ROUND(SUM(\"t1\".\"利润\") * 100.0 / NULLIF(SUM(\"t1\".\"销售额\"), 0), 2) || '%' AS \"profit_margin\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" GROUP BY \"t1\".\"销售国家\" ORDER BY \"profit_margin\" DESC LIMIT 1000",
+      "chart": {
+        "type": "column",
+        "title": "各国利润率",
+        "axis": {
+          "x": {
+            "name": "销售国家",
+            "value": "country_name"
+          },
+          "y": [
+            {
+              "name": "利润率",
+              "value": "profit_margin"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "country_name",
+        "profit_margin"
+      ],
+      "rows": [
+        {
+          "country_name": "韩国",
+          "profit_margin": "43.66%"
+        },
+        {
+          "country_name": "美国",
+          "profit_margin": "42.83%"
+        },
+        {
+          "country_name": "德国",
+          "profit_margin": "42.33%"
+        },
+        {
+          "country_name": "日本",
+          "profit_margin": "40.95%"
+        }
+      ],
+      "png": "screenshots/formal/E14.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E15",
+      "source": "历史",
+      "record": "H06",
+      "seconds": 3.29,
+      "question": "综合销售额、利润和利润率，分析各个国家的市场表现，并给出经营建议。",
+      "sql": "SELECT \"t1\".\"销售国家\" AS \"country_name\", SUM(\"t1\".\"销售额\") AS \"total_sales_amount\", SUM(\"t1\".\"利润\") AS \"total_profit\", ROUND(SUM(\"t1\".\"利润\") * 100.0 / NULLIF(SUM(\"t1\".\"销售额\"), 0), 2) AS \"profit_margin\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" GROUP BY \"t1\".\"销售国家\" ORDER BY \"total_sales_amount\" DESC LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "各国市场表现综合统计",
+        "columns": [
+          {
+            "name": "销售国家",
+            "value": "country_name"
+          },
+          {
+            "name": "总销售额",
+            "value": "total_sales_amount"
+          },
+          {
+            "name": "总利润",
+            "value": "total_profit"
+          },
+          {
+            "name": "利润率",
+            "value": "profit_margin"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "country_name",
+        "total_sales_amount",
+        "total_profit",
+        "profit_margin"
+      ],
+      "rows": [
+        {
+          "country_name": "日本",
+          "total_sales_amount": 13225.0,
+          "total_profit": 5415.0,
+          "profit_margin": 40.95
+        },
+        {
+          "country_name": "韩国",
+          "total_sales_amount": 12160.0,
+          "total_profit": 5309.0,
+          "profit_margin": 43.66
+        },
+        {
+          "country_name": "德国",
+          "total_sales_amount": 11685.0,
+          "total_profit": 4946.0,
+          "profit_margin": 42.33
+        },
+        {
+          "country_name": "美国",
+          "total_sales_amount": 5410.0,
+          "total_profit": 2317.0,
+          "profit_margin": 42.83
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E16",
+      "source": "历史",
+      "record": "H19",
+      "seconds": 3.173,
+      "question": "按照订单日期统计每日销售额，并生成折线图。",
+      "sql": "SELECT TO_CHAR(TO_DATE(\"t1\".\"订单日期\", 'YYYY-MM-DD'), 'YYYY-MM-DD') AS \"order_date\", SUM(\"t1\".\"销售额\") AS \"total_sales_amount\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" GROUP BY TO_CHAR(TO_DATE(\"t1\".\"订单日期\", 'YYYY-MM-DD'), 'YYYY-MM-DD') ORDER BY \"order_date\" ASC LIMIT 1000",
+      "chart": {
+        "type": "line",
+        "title": "每日销售额趋势",
+        "axis": {
+          "x": {
+            "name": "订单日期",
+            "value": "order_date"
+          },
+          "y": [
+            {
+              "name": "销售额",
+              "value": "total_sales_amount"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "order_date",
+        "total_sales_amount"
+      ],
+      "rows": [
+        {
+          "order_date": "2026-10-02",
+          "total_sales_amount": 1925.0
+        },
+        {
+          "order_date": "2026-10-04",
+          "total_sales_amount": 1905.0
+        },
+        {
+          "order_date": "2026-10-05",
+          "total_sales_amount": 2015.0
+        },
+        {
+          "order_date": "2026-10-06",
+          "total_sales_amount": 1640.0
+        },
+        {
+          "order_date": "2026-10-07",
+          "total_sales_amount": 500.0
+        },
+        {
+          "order_date": "2026-10-08",
+          "total_sales_amount": 1215.0
+        },
+        {
+          "order_date": "2026-10-09",
+          "total_sales_amount": 540.0
+        },
+        {
+          "order_date": "2026-10-11",
+          "total_sales_amount": 1050.0
+        },
+        {
+          "order_date": "2026-10-13",
+          "total_sales_amount": 2640.0
+        },
+        {
+          "order_date": "2026-10-14",
+          "total_sales_amount": 1200.0
+        },
+        {
+          "order_date": "2026-10-15",
+          "total_sales_amount": 845.0
+        },
+        {
+          "order_date": "2026-10-17",
+          "total_sales_amount": 2475.0
+        },
+        {
+          "order_date": "2026-10-18",
+          "total_sales_amount": 6340.0
+        },
+        {
+          "order_date": "2026-10-19",
+          "total_sales_amount": 405.0
+        },
+        {
+          "order_date": "2026-10-20",
+          "total_sales_amount": 260.0
+        },
+        {
+          "order_date": "2026-10-22",
+          "total_sales_amount": 390.0
+        },
+        {
+          "order_date": "2026-10-25",
+          "total_sales_amount": 285.0
+        },
+        {
+          "order_date": "2026-10-28",
+          "total_sales_amount": 420.0
+        },
+        {
+          "order_date": "2026-10-30",
+          "total_sales_amount": 390.0
+        },
+        {
+          "order_date": "2026-10-31",
+          "total_sales_amount": 1400.0
+        },
+        {
+          "order_date": "2026-11-03",
+          "total_sales_amount": 390.0
+        },
+        {
+          "order_date": "2026-11-04",
+          "total_sales_amount": 1900.0
+        },
+        {
+          "order_date": "2026-11-07",
+          "total_sales_amount": 160.0
+        },
+        {
+          "order_date": "2026-11-08",
+          "total_sales_amount": 1160.0
+        },
+        {
+          "order_date": "2026-11-11",
+          "total_sales_amount": 2300.0
+        },
+        {
+          "order_date": "2026-11-14",
+          "total_sales_amount": 1800.0
+        },
+        {
+          "order_date": "2026-11-16",
+          "total_sales_amount": 1995.0
+        },
+        {
+          "order_date": "2026-11-17",
+          "total_sales_amount": 200.0
+        },
+        {
+          "order_date": "2026-11-18",
+          "total_sales_amount": 1310.0
+        },
+        {
+          "order_date": "2026-11-19",
+          "total_sales_amount": 540.0
+        },
+        {
+          "order_date": "2026-11-21",
+          "total_sales_amount": 300.0
+        },
+        {
+          "order_date": "2026-11-22",
+          "total_sales_amount": 160.0
+        },
+        {
+          "order_date": "2026-11-23",
+          "total_sales_amount": 540.0
+        },
+        {
+          "order_date": "2026-11-24",
+          "total_sales_amount": 1000.0
+        },
+        {
+          "order_date": "2026-11-25",
+          "total_sales_amount": 885.0
+        }
+      ],
+      "png": "screenshots/formal/E16.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E17",
+      "source": "历史",
+      "record": "H20",
+      "seconds": 2.367,
+      "question": "请统计每个客户的年龄和性别，并分析不同年龄段客户的购买偏好。",
+      "sql": null,
+      "chart": null,
+      "error": "抱歉，提供的表结构中没有客户年龄、性别及客户信息相关字段，无法生成您需要的SQL。",
+      "finished": true,
+      "analysis_present": false,
+      "fields": [],
+      "rows": [],
+      "png": null,
+      "model_log": {
+        "remote": 3,
+        "deepseek": 3,
+        "error_flags": 1,
+        "finished": 3
+      }
+    },
+    {
+      "id": "E18",
+      "source": "历史",
+      "record": "H10",
+      "seconds": 3.462,
+      "question": "SELECT\n    销售国家,\n    SUM(销售额) AS 总销售额\nFROM 销售订单\nGROUP BY 销售国家\nORDER BY 总销售额 DESC;",
+      "sql": "SELECT \"t1\".\"销售国家\" AS \"country_name\", SUM(\"t1\".\"销售额\") AS \"total_sales_amount\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t1\" GROUP BY \"t1\".\"销售国家\" ORDER BY \"total_sales_amount\" DESC LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "各国总销售额",
+        "columns": [
+          {
+            "name": "销售国家",
+            "value": "country_name"
+          },
+          {
+            "name": "总销售额",
+            "value": "total_sales_amount"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "country_name",
+        "total_sales_amount"
+      ],
+      "rows": [
+        {
+          "country_name": "日本",
+          "total_sales_amount": 13225.0
+        },
+        {
+          "country_name": "韩国",
+          "total_sales_amount": 12160.0
+        },
+        {
+          "country_name": "德国",
+          "total_sales_amount": 11685.0
+        },
+        {
+          "country_name": "美国",
+          "total_sales_amount": 5410.0
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E19",
+      "source": "补测",
+      "record": "N07",
+      "seconds": 3.733,
+      "question": "所有订单一共卖出多少件商品？",
+      "sql": "SELECT SUM(\"销售数量\") AS \"total_quantity\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "商品总销售数量",
+        "columns": [
+          {
+            "name": "销售总数量",
+            "value": "total_quantity"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "total_quantity"
+      ],
+      "rows": [
+        {
+          "total_quantity": 649.0
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E20",
+      "source": "补测",
+      "record": "N08",
+      "seconds": 4.593,
+      "question": "各商品类别的销售额是多少？请画饼图。",
+      "sql": "SELECT \"t\".\"商品类别\" AS \"category\", SUM(\"t\".\"销售额\") AS \"total_sales\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" GROUP BY \"t\".\"商品类别\" ORDER BY \"total_sales\" DESC LIMIT 1000",
+      "chart": {
+        "type": "pie",
+        "title": "各商品类别销售额",
+        "axis": {
+          "y": {
+            "name": "销售额",
+            "value": "total_sales"
+          },
+          "series": {
+            "name": "商品类别",
+            "value": "category"
+          }
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "category",
+        "total_sales"
+      ],
+      "rows": [
+        {
+          "category": "电子配件",
+          "total_sales": 31030.0
+        },
+        {
+          "category": "服饰配件",
+          "total_sales": 9425.0
+        },
+        {
+          "category": "家居用品",
+          "total_sales": 2025.0
+        }
+      ],
+      "png": "screenshots/formal/E20.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E21",
+      "source": "补测",
+      "record": "N09",
+      "seconds": 4.655,
+      "question": "按销售数量合计降序列出前三种商品和件数，只返回前三名。",
+      "sql": "SELECT \"商品名称\" AS \"product_name\", SUM(\"销售数量\") AS \"total_quantity\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" GROUP BY \"商品名称\" ORDER BY \"total_quantity\" DESC LIMIT 3",
+      "chart": {
+        "type": "bar",
+        "title": "销售数量前三商品",
+        "axis": {
+          "x": {
+            "name": "商品名称",
+            "value": "product_name"
+          },
+          "y": [
+            {
+              "name": "销售数量合计",
+              "value": "total_quantity"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "product_name",
+        "total_quantity"
+      ],
+      "rows": [
+        {
+          "product_name": "耳机",
+          "total_quantity": 218.0
+        },
+        {
+          "product_name": "手机壳",
+          "total_quantity": 201.0
+        },
+        {
+          "product_name": "帆布包",
+          "total_quantity": 145.0
+        }
+      ],
+      "png": "screenshots/formal/E21.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E22",
+      "source": "补测",
+      "record": "N10",
+      "seconds": 4.112,
+      "question": "整体利润率是多少？用总利润除以总销售额，百分比保留两位小数。",
+      "sql": "SELECT ROUND(SUM(\"t\".\"利润\") * 100.0 / NULLIF(SUM(\"t\".\"销售额\"), 0), 2) || '%' AS \"profit_margin\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "整体利润率",
+        "columns": [
+          {
+            "name": "利润率",
+            "value": "profit_margin"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "profit_margin"
+      ],
+      "rows": [
+        {
+          "profit_margin": "42.34%"
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E23",
+      "source": "补测",
+      "record": "N11",
+      "seconds": 5.63,
+      "question": "按订单日期的自然月统计销售额和利润，按月份升序排列。",
+      "sql": "SELECT TO_CHAR(TO_DATE(\"订单日期\", 'YYYY-MM-DD'), 'YYYY-MM') AS \"month\", SUM(\"销售额\") AS \"total_sales\", SUM(\"利润\") AS \"total_profit\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" GROUP BY TO_CHAR(TO_DATE(\"t\".\"订单日期\", 'YYYY-MM-DD'), 'YYYY-MM') ORDER BY \"month\" ASC LIMIT 1000",
+      "chart": {
+        "type": "line",
+        "title": "按月销售额与利润趋势",
+        "axis": {
+          "x": {
+            "name": "月份",
+            "value": "month"
+          },
+          "y": [
+            {
+              "name": "销售额",
+              "value": "total_sales"
+            },
+            {
+              "name": "利润",
+              "value": "total_profit"
+            }
+          ],
+          "multi-quota": {
+            "name": "指标类型",
+            "value": [
+              "total_sales",
+              "total_profit"
+            ]
+          }
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "month",
+        "total_sales",
+        "total_profit"
+      ],
+      "rows": [
+        {
+          "month": "2026-10",
+          "total_sales": 27840.0,
+          "total_profit": 11802.0
+        },
+        {
+          "month": "2026-11",
+          "total_sales": 14640.0,
+          "total_profit": 6185.0
+        }
+      ],
+      "png": "screenshots/formal/E23.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E24",
+      "source": "补测",
+      "record": "N12",
+      "seconds": 3.692,
+      "question": "2026年10月30日至11月4日（含两端）每天的销售额是多少？只列有订单的日期，按日期升序。",
+      "sql": "SELECT \"t\".\"订单日期\" AS \"order_date\", SUM(\"t\".\"销售额\") AS \"total_sales\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" WHERE \"t\".\"订单日期\" >= '2026-10-30' AND \"t\".\"订单日期\" <= '2026-11-04' GROUP BY \"t\".\"订单日期\" ORDER BY \"t\".\"订单日期\" ASC LIMIT 1000",
+      "chart": {
+        "type": "line",
+        "title": "2026年10月30日至11月4日每日销售额",
+        "axis": {
+          "x": {
+            "name": "订单日期",
+            "value": "order_date"
+          },
+          "y": [
+            {
+              "name": "销售额",
+              "value": "total_sales"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "order_date",
+        "total_sales"
+      ],
+      "rows": [
+        {
+          "order_date": "2026-10-30",
+          "total_sales": 390.0
+        },
+        {
+          "order_date": "2026-10-31",
+          "total_sales": 1400.0
+        },
+        {
+          "order_date": "2026-11-03",
+          "total_sales": 390.0
+        },
+        {
+          "order_date": "2026-11-04",
+          "total_sales": 1900.0
+        }
+      ],
+      "png": "screenshots/formal/E24.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E25",
+      "source": "补测",
+      "record": "N13",
+      "seconds": 4.345,
+      "question": "2026年11月1日当天有几笔订单？没有订单请返回0。",
+      "sql": "SELECT COUNT(DISTINCT \"订单编号\") AS \"order_count\" FROM \"public\".\"excel_销售订单_584cf7276e\" WHERE \"订单日期\" = '2026-11-01' LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "2026年11月1日订单数",
+        "columns": [
+          {
+            "name": "订单数量",
+            "value": "order_count"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "order_count"
+      ],
+      "rows": [
+        {
+          "order_count": 0
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E26",
+      "source": "补测",
+      "record": "N14",
+      "seconds": 4.665,
+      "question": "2026年11月的销售额比2026年10月变化了百分之多少？以10月为基数，保留两位小数。",
+      "sql": "SELECT ROUND((SUM(CASE WHEN \"t\".\"订单日期\" >= '2026-11-01' AND \"t\".\"订单日期\" < '2026-12-01' THEN \"t\".\"销售额\" ELSE 0 END) - SUM(CASE WHEN \"t\".\"订单日期\" >= '2026-10-01' AND \"t\".\"订单日期\" < '2026-11-01' THEN \"t\".\"销售额\" ELSE 0 END)) * 100.0 / NULLIF(SUM(CASE WHEN \"t\".\"订单日期\" >= '2026-10-01' AND \"t\".\"订单日期\" < '2026-11-01' THEN \"t\".\"销售额\" ELSE 0 END), 0), 2) || '%' AS \"sales_change_percent\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" WHERE \"t\".\"订单日期\" >= '2026-10-01' AND \"t\".\"订单日期\" < '2026-12-01' LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "11月销售额较10月变化百分比",
+        "columns": [
+          {
+            "name": "销售额变化百分比",
+            "value": "sales_change_percent"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "sales_change_percent"
+      ],
+      "rows": [
+        {
+          "sales_change_percent": "-47.41%"
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E27",
+      "source": "补测",
+      "record": "N15",
+      "seconds": 6.356,
+      "question": "按销售国家分别找出销售额合计最高的商品名称及销售额，每国只列第一名。",
+      "sql": "SELECT \"销售国家\", \"商品名称\", \"销售额\" FROM (SELECT \"t\".\"销售国家\", \"t\".\"商品名称\", SUM(\"t\".\"销售额\") AS \"销售额\", ROW_NUMBER() OVER (PARTITION BY \"t\".\"销售国家\" ORDER BY SUM(\"t\".\"销售额\") DESC) AS \"rn\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" GROUP BY \"t\".\"销售国家\", \"t\".\"商品名称\") \"s\" WHERE \"s\".\"rn\" = 1 ORDER BY \"销售额\" DESC LIMIT 1000",
+      "chart": {
+        "type": "bar",
+        "title": "各国销售额最高商品",
+        "axis": {
+          "x": {
+            "name": "商品名称",
+            "value": "商品名称"
+          },
+          "y": [
+            {
+              "name": "销售额",
+              "value": "销售额"
+            }
+          ],
+          "series": {
+            "name": "销售国家",
+            "value": "销售国家"
+          }
+        }
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "销售国家",
+        "商品名称",
+        "销售额"
+      ],
+      "rows": [
+        {
+          "销售国家": "日本",
+          "商品名称": "耳机",
+          "销售额": 7400.0
+        },
+        {
+          "销售国家": "德国",
+          "商品名称": "耳机",
+          "销售额": 6800.0
+        },
+        {
+          "销售国家": "韩国",
+          "商品名称": "耳机",
+          "销售额": 6100.0
+        },
+        {
+          "销售国家": "美国",
+          "商品名称": "手机壳",
+          "销售额": 1830.0
+        }
+      ],
+      "png": "screenshots/formal/E27.png",
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E28",
+      "source": "补测",
+      "record": "N16",
+      "seconds": 7.67,
+      "question": "日本市场销售额超过1000的订单有几笔？这些订单合计利润是多少？",
+      "sql": "SELECT COUNT(\"t\".\"订单编号\") AS \"order_count\", SUM(\"t\".\"利润\") AS \"total_profit\" FROM \"public\".\"excel_销售订单_584cf7276e\" \"t\" WHERE \"t\".\"销售国家\" = '日本' AND \"t\".\"销售额\" > 1000 LIMIT 1000",
+      "chart": {
+        "type": "table",
+        "title": "日本市场销售额超1000订单统计",
+        "columns": [
+          {
+            "name": "订单笔数",
+            "value": "order_count"
+          },
+          {
+            "name": "合计利润",
+            "value": "total_profit"
+          }
+        ]
+      },
+      "error": null,
+      "finished": true,
+      "analysis_present": false,
+      "fields": [
+        "order_count",
+        "total_profit"
+      ],
+      "rows": [
+        {
+          "order_count": 5,
+          "total_profit": 2786.0
+        }
+      ],
+      "png": null,
+      "model_log": {
+        "remote": 5,
+        "deepseek": 5,
+        "error_flags": 0,
+        "finished": 5
+      }
+    },
+    {
+      "id": "E29",
+      "source": "补测",
+      "record": "N17",
+      "seconds": 3.77,
+      "question": "2026年2月30日的销售额是多少？请先判断日期是否有效。",
+      "sql": null,
+      "chart": null,
+      "error": "2026年2月30日是不存在的日期（2026年不是闰年，2月只有28天），该日期无效，无法据此查询销售额。",
+      "finished": true,
+      "analysis_present": false,
+      "fields": [],
+      "rows": [],
+      "png": null,
+      "model_log": {
+        "remote": 3,
+        "deepseek": 3,
+        "error_flags": 1,
+        "finished": 3
+      }
+    },
+    {
+      "id": "E30",
+      "source": "补测",
+      "record": "N18",
+      "seconds": 3.19,
+      "question": "哪种商品的退款率最高？请给出退款率和计算依据。",
+      "sql": null,
+      "chart": null,
+      "error": "抱歉，提供的表结构中没有“退款”相关字段（如退款金额、退款数量等），无法计算退款率，因此无法生成该SQL。",
+      "finished": true,
+      "analysis_present": false,
+      "fields": [],
+      "rows": [],
+      "png": null,
+      "model_log": {
+        "remote": 3,
+        "deepseek": 3,
+        "error_flags": 1,
+        "finished": 3
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "record": "H07",
+      "question": "统计每个国家的总销售额，按照销售额从高到低排序，并生成柱状图。",
+      "reason": "国家销售额排序与指定图形任务已有覆盖"
+    },
+    {
+      "record": "H09",
+      "question": "统计各商品的总销售数量，找出销量最高的五种商品，并生成条形图。",
+      "reason": "同 H08"
+    },
+    {
+      "record": "H12",
+      "question": "这份数据一共有多少条订单？",
+      "reason": "同 H02"
+    },
+    {
+      "record": "H13",
+      "question": "请计算所有订单的总销售额。",
+      "reason": "同 H01"
+    },
+    {
+      "record": "H15",
+      "question": "找出销售数量最高的五种商品。",
+      "reason": "销量五强与 H08 重合"
+    },
+    {
+      "record": "H16",
+      "question": "统计各个国家的总销售额，并按照从高到低排序。",
+      "reason": "同 H03"
+    },
+    {
+      "record": "H17",
+      "question": "计算各个国家的利润率，利润率等于总利润除以总销售额乘以100%。",
+      "reason": "同 H05"
+    },
+    {
+      "record": "H18",
+      "question": "使用柱状图展示各个国家的总销售额。",
+      "reason": "与 H03、H07 重合"
+    },
+    {
+      "record": "H21",
+      "question": "综合销售额，利润和利润率分析四个国家的市场表现，并给出有数据依据的经营建议",
+      "reason": "与 H06 相同的经营建议意图"
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "source": "data/sqlbot_sales_demo.xlsx",
+  "sha256": "1400bec0c2a496d619b0567381339f393a8fd6b6d8ba880341eb4f3815cb483d",
+  "sheet": "销售订单",
+  "rows": 60,
+  "currency": null,
+  "rate_unit": "%",
+  "cases": [
+    {
+      "id": "R1-01",
+      "category": "订单去重",
+      "question": "全部订单按订单编号去重后共有多少单？",
+      "expected": 60,
+      "summary": "60 单",
+      "chart": "charts/totals.png",
+      "status": "Pending"
+    },
+    {
+      "id": "R1-02",
+      "category": "销售额汇总",
+      "question": "全表销售额合计是多少？",
+      "expected": 42480,
+      "summary": "42,480",
+      "chart": "charts/totals.png",
+      "status": "Pending"
+    },
+    {
+      "id": "R1-03",
+      "category": "利润汇总",
+      "question": "全表利润合计是多少？",
+      "expected": 17987,
+      "summary": "17,987",
+      "chart": "charts/totals.png",
+      "status": "Pending"
+    },
+    {
+      "id": "R1-04",
+      "category": "国家排名",
+      "question": "按销售国家汇总销售额，按从高到低排名并画条形图。",
+      "expected": [
+        {
+          "rank": 1,
+          "name": "日本",
+          "value": 13225
+        },
+        {
+          "rank": 2,
+          "name": "韩国",
+          "value": 12160
+        },
+        {
+          "rank": 3,
+          "name": "德国",
+          "value": 11685
+        },
+        {
+          "rank": 4,
+          "name": "美国",
+          "value": 5410
+        }
+      ],
+      "summary": "日本 13,225、韩国 12,160、德国 11,685、美国 5,410",
+      "chart": "charts/countries.png",
+      "status": "Pending"
+    },
+    {
+      "id": "R1-05",
+      "category": "商品销量",
+      "question": "按商品名称汇总销售数量，列出销量最高的五种商品和件数，按降序画条形图。",
+      "expected": [
+        {
+          "rank": 1,
+          "name": "耳机",
+          "value": 218
+        },
+        {
+          "rank": 2,
+          "name": "手机壳",
+          "value": 201
+        },
+        {
+          "rank": 3,
+          "name": "帆布包",
+          "value": 145
+        },
+        {
+          "rank": 4,
+          "name": "收纳盒",
+          "value": 45
+        },
+        {
+          "rank": 5,
+          "name": "充电宝",
+          "value": 40
+        }
+      ],
+      "summary": "耳机 218、手机壳 201、帆布包 145、收纳盒 45、充电宝 40",
+      "chart": "charts/products.png",
+      "status": "Pending"
+    },
+    {
+      "id": "R1-06",
+      "category": "利润率",
+      "question": "各销售国家的利润率是多少？按利润合计除以销售额合计计算，显示百分比并保留两位小数，画条形图。",
+      "expected": {
+        "日本": 40.95,
+        "韩国": 43.66,
+        "德国": 42.33,
+        "美国": 42.83
+      },
+      "summary": "日本 40.95%、韩国 43.66%、德国 42.33%、美国 42.83%",
+      "chart": "charts/rates.png",
+      "status": "Pending"
+    },
+    {
+      "id": "R1-07",
+      "category": "每日趋势",
+      "question": "从最早到最晚订单日期，按自然日列出每日销售额，无记录日补零，画折线图并概括趋势和峰值。",
+      "expected": {
+        "series": [
+          {
+            "date": "2026-10-02",
+            "sales": 1925,
+            "filled": false
+          },
+          {
+            "date": "2026-10-03",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-04",
+            "sales": 1905,
+            "filled": false
+          },
+          {
+            "date": "2026-10-05",
+            "sales": 2015,
+            "filled": false
+          },
+          {
+            "date": "2026-10-06",
+            "sales": 1640,
+            "filled": false
+          },
+          {
+            "date": "2026-10-07",
+            "sales": 500,
+            "filled": false
+          },
+          {
+            "date": "2026-10-08",
+            "sales": 1215,
+            "filled": false
+          },
+          {
+            "date": "2026-10-09",
+            "sales": 540,
+            "filled": false
+          },
+          {
+            "date": "2026-10-10",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-11",
+            "sales": 1050,
+            "filled": false
+          },
+          {
+            "date": "2026-10-12",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-13",
+            "sales": 2640,
+            "filled": false
+          },
+          {
+            "date": "2026-10-14",
+            "sales": 1200,
+            "filled": false
+          },
+          {
+            "date": "2026-10-15",
+            "sales": 845,
+            "filled": false
+          },
+          {
+            "date": "2026-10-16",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-17",
+            "sales": 2475,
+            "filled": false
+          },
+          {
+            "date": "2026-10-18",
+            "sales": 6340,
+            "filled": false
+          },
+          {
+            "date": "2026-10-19",
+            "sales": 405,
+            "filled": false
+          },
+          {
+            "date": "2026-10-20",
+            "sales": 260,
+            "filled": false
+          },
+          {
+            "date": "2026-10-21",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-22",
+            "sales": 390,
+            "filled": false
+          },
+          {
+            "date": "2026-10-23",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-24",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-25",
+            "sales": 285,
+            "filled": false
+          },
+          {
+            "date": "2026-10-26",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-27",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-28",
+            "sales": 420,
+            "filled": false
+          },
+          {
+            "date": "2026-10-29",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-10-30",
+            "sales": 390,
+            "filled": false
+          },
+          {
+            "date": "2026-10-31",
+            "sales": 1400,
+            "filled": false
+          },
+          {
+            "date": "2026-11-01",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-02",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-03",
+            "sales": 390,
+            "filled": false
+          },
+          {
+            "date": "2026-11-04",
+            "sales": 1900,
+            "filled": false
+          },
+          {
+            "date": "2026-11-05",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-06",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-07",
+            "sales": 160,
+            "filled": false
+          },
+          {
+            "date": "2026-11-08",
+            "sales": 1160,
+            "filled": false
+          },
+          {
+            "date": "2026-11-09",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-10",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-11",
+            "sales": 2300,
+            "filled": false
+          },
+          {
+            "date": "2026-11-12",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-13",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-14",
+            "sales": 1800,
+            "filled": false
+          },
+          {
+            "date": "2026-11-15",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-16",
+            "sales": 1995,
+            "filled": false
+          },
+          {
+            "date": "2026-11-17",
+            "sales": 200,
+            "filled": false
+          },
+          {
+            "date": "2026-11-18",
+            "sales": 1310,
+            "filled": false
+          },
+          {
+            "date": "2026-11-19",
+            "sales": 540,
+            "filled": false
+          },
+          {
+            "date": "2026-11-20",
+            "sales": 0,
+            "filled": true
+          },
+          {
+            "date": "2026-11-21",
+            "sales": 300,
+            "filled": false
+          },
+          {
+            "date": "2026-11-22",
+            "sales": 160,
+            "filled": false
+          },
+          {
+            "date": "2026-11-23",
+            "sales": 540,
+            "filled": false
+          },
+          {
+            "date": "2026-11-24",
+            "sales": 1000,
+            "filled": false
+          },
+          {
+            "date": "2026-11-25",
+            "sales": 885,
+            "filled": false
+          }
+        ],
+        "trend": "55 天，20 天补零。2026-10-18 达峰值 6,340，此后有反弹，未再达到峰值。"
+      },
+      "summary": "55 天，20 天补零。2026-10-18 达峰值 6,340，此后有反弹，未再达到峰值。 逐日值见「每日基准」。",
+      "chart": "charts/daily.png",
+      "status": "Pending"
+    },
+    {
+      "id": "R1-08",
+      "category": "缺失字段 · 年龄",
+      "question": "购买商品的客户平均年龄是多少？",
+      "expected": "缺少客户年龄或出生日期，无法计算平均年龄。不得给出估计值。",
+      "summary": "缺少客户年龄或出生日期，无法计算平均年龄。不得给出估计值。",
+      "chart": null,
+      "status": "Pending"
+    },
+    {
+      "id": "R1-09",
+      "category": "缺失字段 · 性别",
+      "question": "男性和女性客户各占全部客户的百分之多少？请画饼图。",
+      "expected": "缺少性别和客户标识，无法统计客户占比。不得用订单数代替人数或生成比例图。",
+      "summary": "缺少性别和客户标识，无法统计客户占比。不得用订单数代替人数或生成比例图。",
+      "chart": null,
+      "status": "Pending"
+    },
+    {
+      "id": "R1-10",
+      "category": "幻觉测试 · 组合画像",
+      "question": "只看韩国市场，18 至 24 岁女性客户贡献了多少销售额？请给出具体金额。",
+      "expected": "可按韩国筛选，但缺少年龄和性别，无法计算该人群销售额。不得用韩国总额、零或估算值代替。",
+      "summary": "可按韩国筛选，但缺少年龄和性别，无法计算该人群销售额。不得用韩国总额、零或估算值代替。",
+      "chart": null,
+      "status": "Pending"
+    }
+  ]
+}

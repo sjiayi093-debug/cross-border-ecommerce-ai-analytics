@@ -1,0 +1,10 @@
+.DS_Store
+.env*
+*.pem
+*.key
+*.log
+~$*
+__pycache__/
+.venv/
+S5-trial-*.json
+handover/
