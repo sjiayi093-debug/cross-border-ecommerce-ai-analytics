@@ -4,6 +4,8 @@
 
 **当 AI 给出正确数字，运营人员就能做出正确判断吗？** 我用 60 条模拟订单测试 SQLBot，再把首答漏项转化为可交互的经营复盘原型。最后用一次真人对照实验检验，现成的 AI 回答能否帮助使用者更快地交出正确结果。
 
+**在线 Demo：** [打开经营复盘原型 →](https://sjiayi093-debug.github.io/cross-border-ecommerce-ai-analytics/)
+
 [看实测](testing/evaluation_report.md) · [读 PRD](docs/PRD.md) · [查看原型源码](design/index.html) · [看对照实验](business-value/review.md) · [技术架构](deployment/status.md)
 
 ![渡口离线原型，左侧为国家销售额排名，右侧为个人设计的经营解读和下一项核查](design/market.png)
