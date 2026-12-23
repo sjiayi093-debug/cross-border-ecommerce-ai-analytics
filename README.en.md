@@ -10,6 +10,15 @@
 
 Linked documents and the prototype are in Chinese: [evaluation](testing/evaluation_report.md) · [PRD](docs/PRD.md) · [prototype source](design/index.html) · [controlled trial](business-value/review.md) · [architecture](deployment/status.md)
 
+## At a glance (STAR)
+
+| | |
+| --- | --- |
+| **Situation** | AI querying returns numbers, but operators may still not reach the right judgment. |
+| **Task** | Test whether ready-made AI answers can support a business review, and design for the gaps. I owned topic, acceptance criteria, design trade-offs and answering. |
+| **Action** | Asked 30 questions over 60 simulated orders; turned the misses into a replayable prototype; ran a 1-person, 3-question trial and 5-user feedback. |
+| **Result** | 28/30 first answers met requirements; the trial did not keep quality, so no rollout is advised; all 5 found the highest-margin country, but none would put it straight into a weekly report. |
+
 ## Users and pain point
 
 **For (assumed, no interviews):** cross-border e-commerce operators preparing weekly reports, and the people who check their conclusions.
