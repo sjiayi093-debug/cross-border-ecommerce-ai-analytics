@@ -38,13 +38,31 @@ The two rounds took 213.229 s and 58.996 s, 72.33% shorter. The first question a
 
 [Market, competitors and needs](research/stage3.md) are based on official sources and local tests. User personas are unverified assumptions; no user interviews were done. In the assisted round, the final total-sales-quantity answer summed only 6 rows. A design worth testing next is checking the question and filter range before submitting; current logs cannot determine the cause.
 
+## Prototype feedback
+
+5 real users: a student who shops online often, an office worker who cooks, a person not used to digital products, an operations worker and a person with design and technical background. A small sample: it shows where problems are, not a statistical conclusion. This is feedback on the prototype, separate from the one-person trial above.
+
+| Measure | Result |
+| --- | --- |
+| Finding the country with the highest margin | all 5 alone |
+| Understanding the evidence panel | yes 1, partly 3, no 1 |
+| Knowing why a missing field cannot be answered | yes 4, vaguely 1 |
+| Would put it in a weekly report | yes 0, after checking 4, no 1 |
+| More helpful than the AI table alone | yes 4, about the same 1 |
+
+> "I can't read the JSON and SQL." (translated)
+
+Still missing in their view: currency, ad spend and refunds, and there are only 60 orders.
+
+**Changed as a result:** the evidence panel starts with one plain sentence, and raw results and SQL are folded one level deeper. No retest yet.
+
 ## Failure cases
 
 1. **Right numbers, no analysis (E15).** The four-country table was correct, but the first answer lacked the requested analysis and advice. Fix: show scale and efficiency separately, with a next check and the limits of the evidence.
 2. **A chart without a reading (E07).** The line and zero-filling were right, but trend and peak were missing. Fix: daily view, with the reading kept apart from the raw result.
 3. **Reference answers, still wrong.** The assisted round got 0 of 3 fully correct; one total summed only 6 of 60 rows. Logs cannot determine why. Next to test: show the question's conditions beside the actual filter before submitting.
 
-The trial had one participant; no quotes were recorded and no one else tried it.
+The controlled trial had one participant and no quotes were recorded.
 
 ## Try it locally
 
