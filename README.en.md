@@ -10,6 +10,12 @@
 
 Linked documents and the prototype are in Chinese: [evaluation](testing/evaluation_report.md) · [PRD](docs/PRD.md) · [prototype source](design/index.html) · [controlled trial](business-value/review.md) · [architecture](deployment/status.md)
 
+## Users and pain point
+
+**For (assumed, no interviews):** cross-border e-commerce operators preparing weekly reports, and the people who check their conclusions.
+
+**Pain:** AI querying returns tables and numbers but may leave out trends, analysis and advice; the operator still has to judge whether the conclusion is usable.
+
 ![Offline prototype: country sales ranking on the left, my business reading and next check on the right](design/market.png)
 
 ## Three results, three different denominators
@@ -31,6 +37,14 @@ The two rounds took 213.229 s and 58.996 s, 72.33% shorter. The first question a
 |No age or gender data, so customer segments cannot be answered|Keep the refusal; explain the limits of substitute metrics before rephrasing|[Error path](design/missing.png) · [narrow screen](design/mobile.png)|
 
 [Market, competitors and needs](research/stage3.md) are based on official sources and local tests. User personas are unverified assumptions; no user interviews were done. In the assisted round, the final total-sales-quantity answer summed only 6 rows. A design worth testing next is checking the question and filter range before submitting; current logs cannot determine the cause.
+
+## Failure cases
+
+1. **Right numbers, no analysis (E15).** The four-country table was correct, but the first answer lacked the requested analysis and advice. Fix: show scale and efficiency separately, with a next check and the limits of the evidence.
+2. **A chart without a reading (E07).** The line and zero-filling were right, but trend and peak were missing. Fix: daily view, with the reading kept apart from the raw result.
+3. **Reference answers, still wrong.** The assisted round got 0 of 3 fully correct; one total summed only 6 of 60 rows. Logs cannot determine why. Next to test: show the question's conditions beside the actual filter before submitting.
+
+The trial had one participant; no quotes were recorded and no one else tried it.
 
 ## Try it locally
 
