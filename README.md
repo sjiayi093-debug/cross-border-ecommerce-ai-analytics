@@ -1,3 +1,5 @@
+**中文** | [English](README.en.md)
+
 # 渡口 · 跨境电商 AI 智能经营分析系统
 
 **Cross-border E-commerce AI Analytics**　|　AI 产品经理个人实践 · Level 1
