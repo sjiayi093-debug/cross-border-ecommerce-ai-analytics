@@ -36,8 +36,8 @@ view='<h2>当前数据无法回答</h2><div class="note">'+r.error+'</div><p>不
 tip='<h2>换一个可回答的问题</h2><p>可以比较各国销售额和利润率。该结果不代表原问题的人群、日期或退款情况。</p>'+btn('E15','改查四国表现 →',false);
 basis='原表字段：订单编号、订单日期、销售国家、商品类别、商品名称、销售数量、销售额、商品成本、物流费用、利润。';
 }
-$('out').innerHTML='<div class="grid"><article><p class="tag">'+id+'　/　历史结果 · 重新排版</p>'+view+'</article><aside><p class="tag">个人设计　/　'+(country||date?'示例解读':'安全改问')+'</p>'+tip+'</aside></div><details id="check"><summary>核查依据　·　这个结论怎么来的　＋</summary><p class="plain"><b>一句话：</b>'+plain+'</p><p>'+basis+'</p>'+extra+'<h3>SQLBot 历史记录 '+id+' / '+r.record+'</h3><p id="question"></p><details class="tech"><summary>给技术人员看：原始返回与 SQL　＋</summary><h3>原始返回</h3><pre id="raw"></pre><h3>原始 SQL</h3><pre id="sql"></pre></details></details>';
 const plain=country?'把 60 笔模拟订单按国家（和商品）分组加总，再比较大小。':date?'把订单按日期加总，没有订单的日子单独标出来。':'订单表里没有回答这个问题需要的字段，所以不给数字。';
+$('out').innerHTML='<div class="grid"><article><p class="tag">'+id+'　/　历史结果 · 重新排版</p>'+view+'</article><aside><p class="tag">个人设计　/　'+(country||date?'示例解读':'安全改问')+'</p>'+tip+'</aside></div><details id="check"><summary>核查依据　·　这个结论怎么来的　＋</summary><p class="plain"><b>一句话：</b>'+plain+'</p><p>'+basis+'</p>'+extra+'<h3>SQLBot 历史记录 '+id+' / '+r.record+'</h3><p id="question"></p><details class="tech"><summary>给技术人员看：原始返回与 SQL　＋</summary><h3>原始返回</h3><pre id="raw"></pre><h3>原始 SQL</h3><pre id="sql"></pre></details></details>';
 $('question').textContent=r.question;$('raw').textContent=r.error||JSON.stringify(r.rows,null,2);$('sql').textContent=r.sql||'该记录无可展示 SQL';
 }
 show('E15')
